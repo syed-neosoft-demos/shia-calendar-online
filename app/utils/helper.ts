@@ -33,9 +33,8 @@ export const generateCalendarDays = (year: number, month: number) => {
   return days;
 };
 
-export const isToday = (date: Date | null) => {
+export const isToday = (date: Date | null, today = new Date()) => {
   if (!date) return false;
-  const today = new Date();
   return (
     date.getDate() === today.getDate() &&
     date.getMonth() === today.getMonth() &&

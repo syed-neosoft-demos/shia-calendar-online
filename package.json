@@ -15,7 +15,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:i18n": "node --test tests/i18n.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

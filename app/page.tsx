@@ -1,12 +1,13 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { useLanguage } from "./i18n/LanguageProvider";
 import { ChevronLeft, ChevronRight, CalendarIcon } from "lucide-react";
 import { CalendarDay } from "./components/Calendar";
 import { EventsSidebar } from "./components/EventSidebar";
 import { EventPopup } from "./components/EventPopup";
 import Header from "./components/Header";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { DAYS_OF_WEEK, getHijriDateKey, MONTH_NAMES } from "./utils/date";
+import { getHijriDateKey } from "./utils/date";
 import events from "./utils/events";
 import {
   generateCalendarDays,
@@ -16,17 +17,18 @@ import {
 } from "./utils/helper";
 import Quats from "./components/Quats";
 
+const subscribeToClient = () => () => {};
+
 export default function Calendar() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [currentDate, setCurrentDate] = useState(new Date());
+  const { text, date: formatDate, hijriMonth, dir, initialDate } = useLanguage();
+  // Match server markup first, then use the visitor's local day after hydration.
+  const isClient = useSyncExternalStore(subscribeToClient, () => true, () => false);
+  const today = isClient ? new Date() : new Date(initialDate);
+  const [viewDate, setCurrentDate] = useState<Date | null>(null);
+  const currentDate = viewDate ?? today;
   const [selectedDate, setSelectedDate] = useState<Date | null>(null);
   const [isPopupOpen, setIsPopupOpen] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<string | null>(null);
-
-  useEffect(() => {
-    setIsMounted(true);
-    setCurrentDate(new Date());
-  }, []);
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
@@ -60,29 +62,24 @@ export default function Calendar() {
     const hijriDate = day.hijriDate;
     if (!hijriDate?.monthName) return labels;
 
-    const label = `${hijriDate.monthName} ${hijriDate.year}H`;
+    const label = hijriMonth(hijriDate);
     if (!labels.includes(label)) labels.push(label);
 
     return labels;
   }, []);
-  if (!isMounted) {
-    return (
-      <div className="bg-gray-950 p-4 md:p-8 min-h-screen text-white"></div>
-    );
-  }
 
   return (
-    <div className="bg-gray-950 p-4 md:p-8 min-h-screen text-white">
+    <div className="bg-gray-950 p-3 sm:p-4 md:p-8 min-h-screen text-white">
       <div className="mx-auto max-w-7xl">
         <SpeedInsights />
         <Header />
         <div className="gap-8 grid grid-cols-1 lg:grid-cols-3">
-          <div className="lg:col-span-2">
-            <div className="bg-gray-900 p-6 border border-gray-800 rounded-lg">
+          <div className="min-w-0 lg:col-span-2">
+            <div className="bg-gray-900 p-3 sm:p-6 border border-gray-800 rounded-lg">
               <div className="mb-6">
-                <div className="flex justify-between items-center mb-2">
-                  <h2 className="font-bold text-3xl">
-                    {MONTH_NAMES[month]} {year}
+                <div className="flex flex-wrap justify-between items-center gap-3 mb-2 min-h-24 sm:min-h-16">
+                  <h2 className="font-bold text-2xl sm:text-3xl">
+                    {formatDate(currentDate, { month: "long", year: "numeric" })}
                   </h2>
                   <div className="flex gap-2">
                     <button
@@ -90,49 +87,52 @@ export default function Calendar() {
                       className="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 px-4 py-2 border border-gray-700 rounded-lg transition-colors"
                     >
                       <CalendarIcon size={18} />
-                      <span className="text-sm">Today</span>
+                      <span className="text-sm">{text("today")}</span>
                     </button>
                     <button
                       onClick={goToPreviousMonth}
+                      aria-label={text("previousMonth")}
                       className="bg-gray-800 hover:bg-gray-700 p-2 border border-gray-700 rounded-lg transition-colors"
                     >
-                      <ChevronLeft size={20} />
+                      {dir === "rtl" ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
                     </button>
                     <button
                       onClick={goToNextMonth}
+                      aria-label={text("nextMonth")}
                       className="bg-gray-800 hover:bg-gray-700 p-2 border border-gray-700 rounded-lg transition-colors"
                     >
-                      <ChevronRight size={20} />
+                      {dir === "rtl" ? <ChevronLeft size={20} /> : <ChevronRight size={20} />}
                     </button>
                   </div>
                 </div>
-                <p className="text-gray-400">{hijriMonthLabels.join(" - ")}</p>
+                <p className="text-gray-400 min-h-14 sm:min-h-7">{hijriMonthLabels.join(" - ")}</p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 mb-4">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 mb-4 min-h-16 sm:min-h-12">
                 <div className="flex items-center gap-2">
                   <div className="bg-green-400 rounded-full w-3 h-3" />
-                  <span className="text-gray-300 text-sm">Celebration</span>
+                  <span className="text-gray-300 text-sm">{text("celebration")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="bg-red-400 rounded-full w-3 h-3" />
-                  <span className="text-gray-300 text-sm">Martyrdom</span>
+                  <span className="text-gray-300 text-sm">{text("martyrdom")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="bg-blue-400 rounded-full w-3 h-3" />
-                  <span className="text-gray-300 text-sm">Commemoration</span>
+                  <span className="text-gray-300 text-sm">{text("commemoration")}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="bg-yellow-400 rounded-full w-3 h-3" />
-                  <span className="text-gray-300 text-sm">Other Events</span>
+                  <span className="text-gray-300 text-sm">{text("others")}</span>
                 </div>
               </div>
 
-              <div className="gap-2 grid grid-cols-7">
-                {DAYS_OF_WEEK.map((day) => (
+              <div className="gap-1 sm:gap-2 grid grid-cols-7">
+                {Array.from({ length: 7 }, (_, index) => formatDate(new Date(2024, 0, 7 + index), { weekday: "short" })).map((day) => (
                   <div
                     key={day}
-                    className="py-2 font-semibold text-gray-400 text-sm text-center"
+                    title={day}
+                    className="py-2 font-semibold text-gray-400 text-[10px] sm:text-sm text-center min-w-0 truncate"
                   >
                     {day}
                   </div>
@@ -143,7 +143,7 @@ export default function Calendar() {
                     key={index}
                     day={day.gregorian}
                     isCurrentMonth={day.gregorian !== null}
-                    isToday={isToday(day.date)}
+                    isToday={isToday(day.date, today)}
                     isSelected={isSelected(day.date, selectedDate)}
                     onClick={() =>
                       day.hijriDate?.day &&
@@ -158,10 +158,10 @@ export default function Calendar() {
               <Quats />
             </div>
           </div>
-          <div className="lg:col-span-1">
+          <div className="min-w-0 lg:col-span-1">
             <EventsSidebar
               events={events}
-              monthName={MONTH_NAMES[month]}
+              monthName={formatDate(currentDate, { month: "long" })}
               year={year}
               calendarDays={calendarDays}
             />
@@ -180,11 +180,12 @@ export default function Calendar() {
       <div className="pt-3 text-center">
         <a
           href="http://linkedin.com/in/syed-hasnain-mehadi"
-          target="blank"
+          target="_blank"
+          rel="noopener noreferrer"
           className="text-xs"
         >
-          Developed by{" "}
-          <span className="font-semibold">Syed Hasnain Mehadi</span>
+          {text("developedBy")}{" "}
+          <span className="font-semibold">{text("developer")}</span>
         </a>
       </div>
     </div>

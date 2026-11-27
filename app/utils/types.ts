@@ -31,8 +31,12 @@ export type EventsSidebarProps = {
   events: CalendarEvent[];
   monthName: string;
   year: number;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  calendarDays: any;
+  calendarDays: {
+    gregorian: number | null;
+    date: Date | null;
+    hijri: number;
+    hijriDate: HijriDate | null;
+  }[];
 };
 
 export type HijriDate = {

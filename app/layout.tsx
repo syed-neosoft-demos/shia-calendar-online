@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { cookies } from "next/headers";
+import { LanguageProvider } from "./i18n/LanguageProvider";
+import { direction, isLocale, LOCALE_COOKIE } from "./i18n/config";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -112,7 +115,7 @@ const structuredData = {
       url: siteUrl,
       name: siteName,
       description: siteDescription,
-      inLanguage: "en",
+      inLanguage: ["en", "ur", "hi", "ar", "fa"],
       author: {
         "@id": `${siteUrl}/#author`,
       },
@@ -128,7 +131,7 @@ const structuredData = {
       description: siteDescription,
       applicationCategory: "ReferenceApplication",
       operatingSystem: "Any",
-      inLanguage: "en",
+      inLanguage: ["en", "ur", "hi", "ar", "fa"],
       isAccessibleForFree: true,
       offers: {
         "@type": "Offer",
@@ -142,13 +145,15 @@ const structuredData = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const storedLocale = (await cookies()).get(LOCALE_COOKIE)?.value;
+  const locale = isLocale(storedLocale) ? storedLocale : "en";
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={locale} dir={direction(locale)}>
       <head>
         <script
           type="application/ld+json"
@@ -169,7 +174,9 @@ export default function RootLayout({
         />
 
         <Analytics />
-        {children}
+        <LanguageProvider initialLocale={locale} initialDate={`${new Date().toISOString().slice(0, 10)}T12:00:00`}>
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
