@@ -5,6 +5,7 @@ import { CalendarDay } from "./components/Calendar";
 import { EventsSidebar } from "./components/EventSidebar";
 import { EventPopup } from "./components/EventPopup";
 import Header from "./components/Header";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { DAYS_OF_WEEK, getHijriDateKey, MONTH_NAMES } from "./utils/date";
 import events from "./utils/events";
 import {
@@ -73,6 +74,7 @@ export default function Calendar() {
   return (
     <div className="bg-gray-950 p-4 md:p-8 min-h-screen text-white">
       <div className="mx-auto max-w-7xl">
+        <SpeedInsights />
         <Header />
         <div className="gap-8 grid grid-cols-1 lg:grid-cols-3">
           <div className="lg:col-span-2">
@@ -104,9 +106,7 @@ export default function Calendar() {
                     </button>
                   </div>
                 </div>
-                <p className="text-gray-400">
-                  {hijriMonthLabels.join(" - ")}
-                </p>
+                <p className="text-gray-400">{hijriMonthLabels.join(" - ")}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-4 mb-4">
