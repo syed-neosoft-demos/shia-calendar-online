@@ -1,5 +1,8 @@
 import { CalendarEvent } from "../utils/types";
 
+// Hijri observance dates follow the supplied Anjuman-e-Hussainy 2027 calendar.
+// Keep alternate narrations when printed; Gregorian dates are calculated separately.
+
 //month 1
 const muharram: CalendarEvent[] = [
   {
@@ -174,14 +177,6 @@ const rabiAlAwwal: CalendarEvent[] = [
     event_date: "9-rabi-al-awwal",
   },
   {
-    id: "035",
-    title: "Marriage of Prophet Muhammad and Lady Khadijah",
-    description:
-      "Commemoration of the blessed marriage of Prophet Muhammad and Lady Khadijah bint Khuwaylid.",
-    event_type: "commemoration",
-    event_date: "10-rabi-al-awwal",
-  },
-  {
     id: "036",
     title: "Birth of Prophet Muhammad",
     description:
@@ -214,7 +209,7 @@ const rabiAlThani: CalendarEvent[] = [
     description:
       "Celebration of the birth of the eleventh Imam, Hasan ibn Ali al-Askari.",
     event_type: "celebration",
-    event_date: "8-rabi-al-thani",
+    event_date: "10-rabi-al-thani",
   },
   {
     id: "042",
@@ -222,14 +217,6 @@ const rabiAlThani: CalendarEvent[] = [
     description:
       "Commemoration of the passing of Lady Fatima bint Musa al-Kazim, sister of Imam Ali al-Rida, buried in Qom.",
     event_type: "martyrdom",
-    event_date: "10-rabi-al-thani",
-  },
-  {
-    id: "043",
-    title: "Birth of Imam Hasan al-Askari (Alternate Date)",
-    description:
-      "Additional observance of the birth of Imam Hasan al-Askari on 10 Rabi al-Thani.",
-    event_type: "celebration",
     event_date: "10-rabi-al-thani",
   },
 ];
@@ -317,20 +304,20 @@ const rajab: CalendarEvent[] = [
     event_date: "1-rajab",
   },
   {
-    id: "072",
-    title: "Birth of Imam Ali al-Naqi (al-Hadi)",
-    description:
-      "Celebration of the birth of the tenth Imam, Ali ibn Muhammad al-Hadi.",
-    event_type: "celebration",
-    event_date: "2-rajab",
-  },
-  {
     id: "073",
     title: "Martyrdom of Imam Ali al-Naqi (al-Hadi)",
     description:
       "Commemoration of the martyrdom of the tenth Imam, Ali ibn Muhammad al-Hadi.",
     event_type: "martyrdom",
     event_date: "3-rajab",
+  },
+  {
+    id: "072",
+    title: "Birth of Imam Ali al-Naqi (al-Hadi)",
+    description:
+      "Celebration of the birth of the tenth Imam, Ali ibn Muhammad al-Hadi.",
+    event_type: "celebration",
+    event_date: "5-rajab",
   },
   {
     id: "074",
@@ -368,7 +355,7 @@ const rajab: CalendarEvent[] = [
     title: "Death of Zaynab bint Ali (Zaynab al-Kubra)",
     description:
       "Commemoration of the passing of Lady Zaynab bint Ali, heroine of Karbala.",
-    event_type: "others",
+    event_type: "martyrdom",
     event_date: "15-rajab",
   },
   {
@@ -423,10 +410,10 @@ const rajab: CalendarEvent[] = [
 const shaban: CalendarEvent[] = [
   {
     id: "081",
-    title: "Demise of Lady Zaynab (Alternate Date)",
+    title: "Birth of Lady Zaynab bint Ali (Alternate Date)",
     description:
-      "Additional observance of the passing of Lady Zaynab on 1 Shaban.",
-    event_type: "martyrdom",
+      "Additional observance of the birth of Lady Zaynab, daughter of Imam Ali and Lady Fatimah, on 1 Shaban.",
+    event_type: "celebration",
     event_date: "1-shaban",
   },
   {
@@ -597,9 +584,9 @@ const shawwal: CalendarEvent[] = [
   },
   {
     id: "103",
-    title: "Marriage of Prophet Muhammad and Lady Khadijah (Alternate Date)",
+    title: "Marriage of Prophet Muhammad and Lady Khadijah",
     description:
-      "Additional observance of the marriage of Prophet Muhammad and Lady Khadijah on 9 Shawwal.",
+      "Celebration of the marriage of Prophet Muhammad and Lady Khadijah on 9 Shawwal.",
     event_type: "celebration",
     event_date: "9-shawwal",
   },
@@ -653,6 +640,14 @@ const dhulQadah: CalendarEvent[] = [
       "Celebration of the birth of the eighth Imam, Ali ibn Musa al-Rida.",
     event_type: "celebration",
     event_date: "11-dhul-qadah",
+  },
+  {
+    id: "115",
+    title: "Martyrdom of Imam Ali al-Rida (Alternate Date)",
+    description:
+      "Additional observance of the martyrdom of Imam Ali al-Rida on 23 Dhul Qadah.",
+    event_type: "martyrdom",
+    event_date: "23-dhul-qadah",
   },
   {
     id: "113",
@@ -714,22 +709,6 @@ const dhulHijjah: CalendarEvent[] = [
     event_date: "10-dhul-hijjah",
   },
   {
-    id: "126",
-    title: "Religious Occasion (Name Unconfirmed)",
-    description:
-      "An occasion is listed for 14 Dhul Hijjah, but its name is unclear in the source calendar.",
-    event_type: "others",
-    event_date: "14-dhul-hijjah",
-  },
-  {
-    id: "127",
-    title: "Marriage of Imam Ali and Lady Fatimah (Alternate Date)",
-    description:
-      "Additional observance of the marriage of Imam Ali and Lady Fatimah on 15 Dhul Hijjah.",
-    event_type: "celebration",
-    event_date: "15-dhul-hijjah",
-  },
-  {
     id: "128",
     title: "Eid al-Ghadir",
     description:
@@ -739,9 +718,9 @@ const dhulHijjah: CalendarEvent[] = [
   },
   {
     id: "129",
-    title: "Martyrdom of Muslim ibn Aqil (Alternate Date)",
+    title: "Martyrdom of the Children of Muslim ibn Aqil",
     description:
-      "Additional observance of the martyrdom of Muslim ibn Aqil on 22 Dhul Hijjah.",
+      "Commemoration of the martyrdom of the children of Muslim ibn Aqil on 22 Dhul Hijjah.",
     event_type: "martyrdom",
     event_date: "22-dhul-hijjah",
   },

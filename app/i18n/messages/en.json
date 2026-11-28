@@ -136,10 +136,6 @@
       "title": "Eid-e-Zahra",
       "description": "Observance of Eid-e-Zahra on 9 Rabi al-Awwal."
     },
-    "035": {
-      "title": "Marriage of Prophet Muhammad and Lady Khadijah",
-      "description": "Commemoration of the blessed marriage of Prophet Muhammad and Lady Khadijah bint Khuwaylid."
-    },
     "036": {
       "title": "Birth of Prophet Muhammad",
       "description": "Celebration of the birth of Prophet Muhammad (according to Shia tradition)."
@@ -159,10 +155,6 @@
     "042": {
       "title": "Demise of Lady Fatima al-Ma'suma",
       "description": "Commemoration of the passing of Lady Fatima bint Musa al-Kazim, sister of Imam Ali al-Rida, buried in Qom."
-    },
-    "043": {
-      "title": "Birth of Imam Hasan al-Askari (Alternate Date)",
-      "description": "Additional observance of the birth of Imam Hasan al-Askari on 10 Rabi al-Thani."
     },
     "051": {
       "title": "Battle of Mu'tah",
@@ -253,8 +245,8 @@
       "description": "Commemoration of the departure of Imam Husayn from Medina."
     },
     "081": {
-      "title": "Demise of Lady Zaynab (Alternate Date)",
-      "description": "Additional observance of the passing of Lady Zaynab on 1 Shaban."
+      "title": "Birth of Lady Zaynab bint Ali (Alternate Date)",
+      "description": "Additional observance of the birth of Lady Zaynab, daughter of Imam Ali and Lady Fatimah, on 1 Shaban."
     },
     "082": {
       "title": "Birth of Imam Husayn ibn Ali",
@@ -337,8 +329,8 @@
       "description": "Commemoration of the destruction of the graves in Jannat al-Baqi cemetery in Medina in 1344 AH."
     },
     "103": {
-      "title": "Marriage of Prophet Muhammad and Lady Khadijah (Alternate Date)",
-      "description": "Additional observance of the marriage of Prophet Muhammad and Lady Khadijah on 9 Shawwal."
+      "title": "Marriage of Prophet Muhammad and Lady Khadijah",
+      "description": "Celebration of the marriage of Prophet Muhammad and Lady Khadijah on 9 Shawwal."
     },
     "104": {
       "title": "Battle of Hunayn",
@@ -363,6 +355,10 @@
     "112": {
       "title": "Birth of Imam Ali al-Rida",
       "description": "Celebration of the birth of the eighth Imam, Ali ibn Musa al-Rida."
+    },
+    "115": {
+      "title": "Martyrdom of Imam Ali al-Rida (Alternate Date)",
+      "description": "Additional observance of the martyrdom of Imam Ali al-Rida on 23 Dhul Qadah."
     },
     "113": {
       "title": "Dahw al-Ard",
@@ -392,21 +388,13 @@
       "title": "Eid al-Adha",
       "description": "Celebration of sacrifice commemorating Prophet Ibrahim’s devotion and willingness to sacrifice for Allah."
     },
-    "126": {
-      "title": "Religious Occasion (Name Unconfirmed)",
-      "description": "An occasion is listed for 14 Dhul Hijjah, but its name is unclear in the source calendar."
-    },
-    "127": {
-      "title": "Marriage of Imam Ali and Lady Fatimah (Alternate Date)",
-      "description": "Additional observance of the marriage of Imam Ali and Lady Fatimah on 15 Dhul Hijjah."
-    },
     "128": {
       "title": "Eid al-Ghadir",
       "description": "Celebration of the declaration at Ghadir Khumm where Prophet Muhammad publicly appointed Imam Ali as his successor."
     },
     "129": {
-      "title": "Martyrdom of Muslim ibn Aqil (Alternate Date)",
-      "description": "Additional observance of the martyrdom of Muslim ibn Aqil on 22 Dhul Hijjah."
+      "title": "Martyrdom of the Children of Muslim ibn Aqil",
+      "description": "Commemoration of the martyrdom of the children of Muslim ibn Aqil on 22 Dhul Hijjah."
     },
     "1210": {
       "title": "Day of Mubahala",
